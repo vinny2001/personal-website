@@ -16,7 +16,7 @@ const BlogListPage = () => {
 
   return (
     <>
-      <PageMeta title="Blog" description={blogPage.description} />
+      <PageMeta title="Writing on AI, Cloud & Engineering" description={blogPage.description} />
       <PageHeader title={blogPage.title} lede={blogPage.lede} />
 
       <Container className="pb-20 sm:pb-28">

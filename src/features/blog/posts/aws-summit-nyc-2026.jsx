@@ -7,6 +7,7 @@ export const meta = {
   excerpt:
     'Notes from the Javits Center: the AWS NYC Summit was wall-to-wall agentic AI. Three takeaways on why guardrails come before power, how agents are collapsing the gap between product and engineering, and why humans-in-the-loop are non-negotiable.',
   readingTime: '6 min read',
+  image: '/images/aws-summit-nyc-2026-hero.jpg',
 };
 
 const AwsSummitNYC2026 = () => (

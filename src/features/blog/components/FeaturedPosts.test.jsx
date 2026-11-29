@@ -24,7 +24,7 @@ test('renders the featured posts as titled links, in configured order', () => {
   expected.forEach((post) => {
     expect(screen.getByRole('link', { name: post.title })).toHaveAttribute(
       'href',
-      `/blog/${post.slug}`
+      `/blog/${post.slug}/`
     );
   });
 });

@@ -11,6 +11,7 @@ export const meta = {
     'A deep dive into my published senior thesis: using CNNs, GNNs, and bio-nanorobot pharmacytes to detect and treat cancer at the cellular level.',
   tags: ['Research', 'AI', 'Healthcare', 'Neural Networks'],
   readingTime: '8 min read',
+  image: '/images/vinny_poster_presentation.jpg',
 };
 
 const NeuralNetworksCancerRemediation = () => (

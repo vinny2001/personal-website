@@ -7,6 +7,7 @@ import { NavLink } from 'react-router-dom';
 import { RevealGroup, RevealItem } from 'components/motion/Reveal';
 import SocialLinks from 'components/ui/SocialLinks';
 import { navLinks } from 'config/navigation';
+import { paths } from 'config/paths';
 
 const MENU_ID = 'mobile-menu';
 
@@ -75,7 +76,7 @@ const MobileMenu = ({ open, onClose }) => {
                 <RevealItem as="li" key={to}>
                   <NavLink
                     to={to}
-                    end={to === '/'}
+                    end={to === paths.home}
                     onClick={onClose}
                     className={({ isActive }) =>
                       `flex items-baseline justify-between py-4 font-display text-5xl leading-none transition-colors ${

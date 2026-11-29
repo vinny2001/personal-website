@@ -1,6 +1,6 @@
 /**
  * Keyboard "skip to content" link, visible only when focused. Focuses <main>
- * directly rather than following `#main` (HashRouter would treat that as a route).
+ * directly (rather than just following `#main`) so focus lands on it in every browser.
  */
 const SkipLink = () => (
   <a

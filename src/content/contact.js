@@ -51,7 +51,10 @@ const contact = {
     blurb:
       'Not a job ad, just the corners of the field where I most enjoy talking shop. If one of these is yours, say hello.',
     groups: [
-      { title: 'Industries', items: ['Insurtech', 'Fintech', 'Aerospace technology'] },
+      {
+        title: 'Industries',
+        items: ['Insurtech', 'Fintech', 'Biomedical & health informatics', 'Aerospace technology'],
+      },
       {
         title: 'Kinds of work',
         items: [

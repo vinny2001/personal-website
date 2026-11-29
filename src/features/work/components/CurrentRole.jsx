@@ -33,9 +33,7 @@ const CurrentRole = () => {
           <span aria-hidden="true"> · </span>
           <span>{tenure}</span>
         </p>
-        <h3 className="mt-3 font-display text-3xl font-normal leading-tight tracking-tight text-ink sm:text-4xl">
-          {role.role}
-        </h3>
+        <h3 className="type-item mt-3">{role.role}</h3>
         <p className="mt-3 text-ink-soft">
           {role.company}
           <span aria-hidden="true" className="px-2 text-ink-muted">

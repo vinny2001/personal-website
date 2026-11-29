@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import Tag from 'components/ui/Tag';
+import { postPath } from 'config/paths';
 import { draftCopy } from 'content/blog/page';
 
 import { formatDate } from 'utils/dates';
@@ -24,26 +25,22 @@ const PostRow = ({ post, compact = false }) => {
 
   return (
     <Link
-      to={`/blog/${post.slug}`}
+      to={postPath(post.slug)}
       aria-labelledby={titleId}
       aria-describedby={excerptId}
-      className={`post-row group${compact ? ' post-row--compact' : ''}`}
+      className={`post-row group${post.draft ? ' post-row--draft' : ''}${compact ? ' post-row--compact' : ''}`}
     >
       <p className="post-row__meta kicker">
         <time dateTime={post.date}>{formatDate(post.date, 'short')}</time>
         <span>{post.readingTime}</span>
+        {post.draft && <span className="post-row__draft">{draftCopy.label}</span>}
       </p>
 
       <div className="post-row__body">
-        {post.draft && (
-          <p className="mb-3">
-            <Tag variant="accent">{draftCopy.label}</Tag>
-          </p>
-        )}
         <h3
           id={titleId}
-          className={`font-display font-normal leading-[1.08] tracking-[-0.01em] text-ink transition-colors duration-300 group-hover:text-accent ${
-            compact ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl'
+          className={`transition-colors duration-300 group-hover:text-accent ${
+            compact ? 'type-item-sm' : 'type-item'
           }`}
         >
           {post.title}

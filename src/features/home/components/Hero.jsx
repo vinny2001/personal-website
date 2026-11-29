@@ -1,10 +1,12 @@
+import { ArrowRight } from 'lucide-react';
 import { useReducedMotion } from 'motion/react';
+import { Link } from 'react-router-dom';
 
 import Container from 'components/layout/Container';
 import { RevealGroup, RevealItem } from 'components/motion/Reveal';
 import SocialLinks from 'components/ui/SocialLinks';
 import site from 'config/site';
-import { heroBio, heroGreeting, heroPhrases } from 'content/hero';
+import { heroBio, heroCta, heroGreeting, heroPhrases } from 'content/hero';
 
 import useTypewriter from '../hooks/useTypewriter';
 
@@ -41,13 +43,13 @@ const Hero = () => {
       <RevealGroup immediate stagger={0.09}>
         <RevealItem
           as="p"
-          className="font-display text-[clamp(1.6rem,3.4vw,2.4rem)] leading-none text-ink-soft"
+          className="font-display text-[clamp(1.6rem,3.4vw,2.4rem)] leading-none text-ink"
         >
           {heroGreeting}
         </RevealItem>
 
         {/* Sized by width AND height so the whole hero fits a laptop-height screen. */}
-        <h1 className="mt-4 font-display text-[length:clamp(4.5rem,min(26vw,21svh),14rem)] font-normal leading-[0.88] tracking-[-0.03em] text-ink">
+        <h1 className="mt-4 font-display text-[length:clamp(3.75rem,min(23vw,20svh),14rem)] font-normal leading-[0.88] tracking-[-0.03em] text-ink">
           <RevealItem as="span" className="block">
             {first}
           </RevealItem>{' '}
@@ -76,10 +78,20 @@ const Hero = () => {
 
           <div className="lg:col-span-6 lg:col-start-7">
             <p className="max-w-reading text-lg leading-relaxed text-ink-soft">{heroBio}</p>
-            <SocialLinks
-              className="-ml-3 mt-6 gap-1"
-              linkClassName="size-11 justify-center text-lg"
-            />
+            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+              <Link
+                to={heroCta.to}
+                className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-paper transition-colors hover:bg-accent"
+              >
+                {heroCta.label}
+                <ArrowRight
+                  aria-hidden="true"
+                  strokeWidth={1.75}
+                  className="size-4 transition-transform duration-300 ease-out-expo group-hover:translate-x-1"
+                />
+              </Link>
+              <SocialLinks className="gap-1" linkClassName="size-11 justify-center text-lg" />
+            </div>
           </div>
         </RevealItem>
       </RevealGroup>

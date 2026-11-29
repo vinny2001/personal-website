@@ -20,7 +20,7 @@ const vitestGlobals = {
 };
 
 export default [
-  { ignores: ['build/**', 'dist/**', 'coverage/**'] },
+  { ignores: ['build/**', 'dist/**', 'coverage/**', '.ssr/**'] },
 
   js.configs.recommended,
   react.configs.flat.recommended,
@@ -71,5 +71,12 @@ export default [
     languageOptions: {
       globals: { ...globals.browser, ...globals.node, ...vitestGlobals },
     },
+  },
+
+  {
+    // Build scripts (scripts/prerender.mjs) run in Node.
+    files: ['scripts/**/*.mjs'],
+    languageOptions: { ecmaVersion: 2022, sourceType: 'module', globals: { ...globals.node } },
+    settings: { react: { version: 'detect' } },
   },
 ];

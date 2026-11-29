@@ -11,7 +11,7 @@ import GoalsPage from './GoalsPage';
 const renderPage = () =>
   render(
     <HelmetProvider>
-      <MemoryRouter initialEntries={['/goals']}>
+      <MemoryRouter initialEntries={['/goals/']}>
         <Routes>
           <Route path="/goals" element={<GoalsPage />} />
         </Routes>
@@ -48,7 +48,7 @@ describe('/goals', () => {
   it('links a goal that has a write-up to its blog post', () => {
     renderPage();
     const link = screen.getByRole('link', { name: new RegExp(linkedGoal.text) });
-    expect(link).toHaveAttribute('href', `/blog/${linkedGoal.link}`);
+    expect(link).toHaveAttribute('href', `/blog/${linkedGoal.link}/`);
     expect(link).toHaveTextContent('Read the write-up');
   });
 

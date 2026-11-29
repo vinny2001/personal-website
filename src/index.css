@@ -16,7 +16,7 @@
   --paper-sunken: #ebe6da;
   --ink: #17150f;
   --ink-soft: #4b463c;
-  --ink-muted: #6f695c;
+  --ink-muted: #5f594d;
   --rule: #d8d1c2;
   --accent: #2563eb;
   --accent-hover: #1d4ed8;
@@ -41,7 +41,7 @@
   --paper-sunken: #0c0b0a;
   --ink: #ece7dc;
   --ink-soft: #b3ac9d;
-  --ink-muted: #8a8476;
+  --ink-muted: #a29c8e;
   --rule: #2d2a25;
   --accent: #58a6ff;
   --accent-hover: #79b8ff;
@@ -122,11 +122,77 @@
   /* Small mono label: "№ 02 — About", dates, metadata. */
   .kicker {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--ink-muted);
+  }
+
+  /* ── Type scale (mobile-first) ────────────────────────────────────
+     Every heading level is a clear step apart on a phone:
+     section (h2) 44px → item (h3) 22px → small item 20px → list/body 16–17px.
+     Use these instead of ad-hoc text-* sizes on serif headings. */
+  .type-section {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 2.75rem;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .type-item {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.375rem;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .type-item-sm {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  /* Plain list entries (Now lines, skills): sans, so they read as content,
+     not as a stack of headings. */
+  .type-list {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  @media (min-width: 640px) {
+    .type-section {
+      font-size: 3rem;
+    }
+
+    .type-item {
+      font-size: 1.875rem;
+    }
+
+    .type-item-sm {
+      font-size: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .type-item {
+      font-size: 2.125rem;
+    }
+  }
+
+  /* Section break: a heavy ink rule above every section header (hairlines
+     separate items *within* a section, so the two never read alike). */
+  .section-rule {
+    border-top: 2px solid var(--ink);
+    padding-top: 1rem;
   }
 
   /* Inline text link with an underline that draws in from the left. */

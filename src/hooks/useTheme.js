@@ -26,8 +26,11 @@ const applyTheme = (theme) => {
  * unsupported or the user prefers reduced motion.
  */
 const useTheme = () => {
+  // `document` is absent while prerendering (scripts/prerender.mjs); render light there.
   const [theme, setTheme] = useState(() =>
-    document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
+    typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark'
+      ? 'dark'
+      : 'light'
   );
 
   useEffect(() => {

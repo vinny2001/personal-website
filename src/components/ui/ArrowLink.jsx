@@ -19,7 +19,7 @@ const ARROWS = {
 const ArrowLink = ({ to, href, back = false, children, className = '', ...rest }) => {
   const kind = back ? 'back' : href && isExternal(href) ? 'external' : 'forward';
   const { Icon, nudge } = ARROWS[kind];
-  const cls = `group inline-flex items-center gap-1.5 font-medium text-ink transition-colors hover:text-accent ${className}`;
+  const cls = `group -my-3 inline-flex items-center gap-1.5 py-3 font-medium text-ink transition-colors hover:text-accent ${className}`;
 
   const icon = (
     <Icon

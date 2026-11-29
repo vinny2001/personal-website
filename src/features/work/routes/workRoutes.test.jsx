@@ -11,7 +11,7 @@ import WorkPage from './WorkPage';
 const renderWork = () =>
   render(
     <HelmetProvider>
-      <MemoryRouter initialEntries={['/work']}>
+      <MemoryRouter initialEntries={['/work/']}>
         <Routes>
           <Route path="/work" element={<WorkPage />} />
         </Routes>

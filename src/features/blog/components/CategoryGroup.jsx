@@ -29,13 +29,13 @@ const CategoryGroup = ({ group, headingId, className = '' }) => {
   return (
     <section
       aria-labelledby={headingId}
-      className={`border-t lg:grid lg:grid-cols-12 lg:gap-x-8 ${className}`.trim()}
+      className={`border-t-2 border-ink lg:grid lg:grid-cols-12 lg:gap-x-8 ${className}`.trim()}
     >
       <Reveal className="pt-8 lg:col-span-4 lg:pr-6 lg:pt-9">
         <p className="kicker">
           {count} {count === 1 ? 'post' : 'posts'}
         </p>
-        <h2 className="mt-2 font-display text-3xl font-normal leading-none tracking-tight text-ink sm:text-4xl">
+        <h2 className="type-section mt-2">
           <button
             type="button"
             id={headingId}

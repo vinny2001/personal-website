@@ -29,3 +29,6 @@ yarn.lock
 
 # Claude Code: per-machine settings and permissions (shared settings go in .claude/settings.json)
 .claude/settings.local.json
+
+# prerender: the SSR bundle scripts/prerender.mjs loads (deleted after each build)
+/.ssr

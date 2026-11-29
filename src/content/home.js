@@ -1,3 +1,5 @@
+import { paths } from 'config/paths';
+
 /**
  * Copy for the homepage below the hero.
  *
@@ -11,26 +13,26 @@
  */
 const home = {
   description:
-    "Vincenzo D'Aria is a full-stack engineer building cloud-native systems on AWS. What he's working on now, his current role, recent writing, and this year's goals.",
+    "Vincenzo D'Aria is an AI-driven full-stack engineer and 2× AWS Certified builder of cloud-native systems and AI agents. Work, writing, and what he's up to now.",
   sections: [
     { id: 'now', kicker: "What I'm up to", title: 'Now' },
     {
       id: 'role',
       kicker: 'Day job',
       title: 'Current role',
-      action: { to: '/work', label: 'Full history' },
+      action: { to: paths.work, label: 'Full history' },
     },
     {
       id: 'writing',
       kicker: 'From the notebook',
       title: 'Writing',
-      action: { to: '/blog', label: 'All posts' },
+      action: { to: paths.blog, label: 'All posts' },
     },
     {
       id: 'goals',
       kicker: 'Goals board',
       title: 'This year',
-      action: { to: '/goals', label: 'All goals' },
+      action: { to: paths.goals, label: 'All goals' },
     },
   ],
 };

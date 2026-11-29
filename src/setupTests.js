@@ -5,32 +5,35 @@ import '@testing-library/jest-dom';
 
 // jsdom doesn't implement IntersectionObserver (Motion's `whileInView`) or
 // matchMedia (useTheme, Motion's reduced-motion check). Provide inert stubs.
-class IntersectionObserverStub {
-  observe() {}
+// (Skipped in `@vitest-environment node` tests, which have no window.)
+if (typeof window !== 'undefined') {
+  class IntersectionObserverStub {
+    observe() {}
 
-  unobserve() {}
+    unobserve() {}
 
-  disconnect() {}
+    disconnect() {}
 
-  takeRecords() {
-    return [];
+    takeRecords() {
+      return [];
+    }
   }
+
+  window.IntersectionObserver = window.IntersectionObserver || IntersectionObserverStub;
+  global.IntersectionObserver = window.IntersectionObserver;
+
+  window.matchMedia =
+    window.matchMedia ||
+    ((query) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addEventListener() {},
+      removeEventListener() {},
+      addListener() {},
+      removeListener() {},
+      dispatchEvent: () => false,
+    }));
+
+  window.scrollTo = () => {};
 }
-
-window.IntersectionObserver = window.IntersectionObserver || IntersectionObserverStub;
-global.IntersectionObserver = window.IntersectionObserver;
-
-window.matchMedia =
-  window.matchMedia ||
-  ((query) => ({
-    matches: false,
-    media: query,
-    onchange: null,
-    addEventListener() {},
-    removeEventListener() {},
-    addListener() {},
-    removeListener() {},
-    dispatchEvent: () => false,
-  }));
-
-window.scrollTo = () => {};

@@ -48,3 +48,13 @@
 :root[data-theme='dark'] .blog-prose figure img {
   filter: brightness(0.92);
 }
+
+/* A new section should clearly start a new part: generous space above h2. */
+.blog-prose h2 {
+  margin-top: 2.75em;
+  margin-bottom: 0.6em;
+}
+
+.blog-prose > h2:first-child {
+  margin-top: 0;
+}

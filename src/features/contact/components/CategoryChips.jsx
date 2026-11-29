@@ -11,7 +11,7 @@ const CategoryChips = ({ id, legend, categories, value, onChange, error }) => {
   return (
     <fieldset aria-describedby={error ? errorId : undefined}>
       <legend className="kicker mb-3">{legend}</legend>
-      <div className="flex flex-wrap gap-2.5">
+      <div className="flex flex-wrap gap-3">
         {categories.map(({ id: key, label, icon: Icon }, index) => (
           <label key={key} className="cursor-pointer">
             <input
@@ -23,7 +23,7 @@ const CategoryChips = ({ id, legend, categories, value, onChange, error }) => {
               onChange={() => onChange(key)}
               className="peer sr-only"
             />
-            <span className="inline-flex min-h-10 items-center gap-2 rounded-full border border-ink-muted px-4 py-2 text-sm font-medium text-ink-soft transition-colors duration-200 hover:border-ink hover:text-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent">
+            <span className="inline-flex min-h-11 items-center gap-2 rounded-full border border-ink-muted px-4 py-2 text-sm font-medium text-ink-soft transition-colors duration-200 hover:border-ink hover:text-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent">
               <Icon aria-hidden="true" strokeWidth={1.75} className="size-4" />
               {label}
             </span>

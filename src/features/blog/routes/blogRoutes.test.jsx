@@ -27,18 +27,18 @@ const renderAt = (path) =>
   );
 
 test('blog index renders category group headings', () => {
-  renderAt('/blog');
+  renderAt('/blog/');
   expect(screen.getByRole('heading', { level: 1, name: 'Writing' })).toBeInTheDocument();
   expect(screen.getByRole('heading', { level: 2, name: 'Research' })).toBeInTheDocument();
 });
 
 test('blog index lists every post as one link per row, inside its labelled category', () => {
-  renderAt('/blog');
+  renderAt('/blog/');
   showAllPosts();
 
   posts.forEach((post) => {
     const link = screen.getByRole('link', { name: post.title });
-    expect(link).toHaveAttribute('href', `/blog/${post.slug}`);
+    expect(link).toHaveAttribute('href', `/blog/${post.slug}/`);
     expect(within(link).getByRole('heading', { level: 3, name: post.title })).toBeInTheDocument();
     expect(link.querySelector('time')).toHaveAttribute('datetime', post.date);
     // No interactive elements nested inside the row link.
@@ -52,7 +52,7 @@ test('blog index lists every post as one link per row, inside its labelled categ
 });
 
 test('a known post slug renders its title', () => {
-  renderAt('/blog/neural-networks-cancer-remediation');
+  renderAt('/blog/neural-networks-cancer-remediation/');
   expect(
     screen.getByRole('heading', {
       level: 1,
@@ -62,18 +62,18 @@ test('a known post slug renders its title', () => {
   expect(screen.getByRole('article')).toBeInTheDocument();
   expect(screen.getAllByRole('link', { name: /Back to Writing/i })[0]).toHaveAttribute(
     'href',
-    '/blog'
+    '/blog/'
   );
 });
 
 test('an unknown post slug renders the not-found state', () => {
-  renderAt('/blog/does-not-exist');
+  renderAt('/blog/does-not-exist/');
   expect(screen.getByRole('heading', { name: /Post not found/i })).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: /Back to Writing/i })).toHaveAttribute('href', '/blog');
+  expect(screen.getByRole('link', { name: /Back to Writing/i })).toHaveAttribute('href', '/blog/');
 });
 
 test('draft posts carry a Draft tag on the index; published posts do not', () => {
-  renderAt('/blog');
+  renderAt('/blog/');
   showAllPosts();
 
   const drafts = posts.filter((p) => p.draft);
@@ -86,7 +86,7 @@ test('draft posts carry a Draft tag on the index; published posts do not', () =>
 });
 
 test('a draft post page keeps its header but swaps the body for "More on this soon!"', () => {
-  renderAt('/blog/aws-developer-associate');
+  renderAt('/blog/aws-developer-associate/');
 
   expect(
     screen.getByRole('heading', { level: 1, name: /Passing the AWS Developer Associate/i })
@@ -94,7 +94,7 @@ test('a draft post page keeps its header but swaps the body for "More on this so
   expect(screen.getByRole('list', { name: 'Tags' })).toBeInTheDocument();
   expect(screen.getAllByRole('link', { name: /Back to Writing/i })[0]).toHaveAttribute(
     'href',
-    '/blog'
+    '/blog/'
   );
 
   const note = screen.getByRole('note');
@@ -106,14 +106,14 @@ test('a draft post page keeps its header but swaps the body for "More on this so
 });
 
 test('a published post page renders its body, not the coming-soon panel', () => {
-  renderAt('/blog/neural-networks-cancer-remediation');
+  renderAt('/blog/neural-networks-cancer-remediation/');
   expect(screen.queryByRole('note')).toBeNull();
   expect(screen.queryByText('More on this soon!')).toBeNull();
   expect(screen.getAllByRole('heading', { level: 2 }).length).toBeGreaterThan(0);
 });
 
 test('long categories show a few posts, with a toggle for the rest', async () => {
-  renderAt('/blog');
+  renderAt('/blog/');
   const long = groupPostsByCategory(posts).find((g) => g.posts.length > blogPage.initialVisible);
   expect(long).toBeDefined();
   const hidden = long.posts.slice(blogPage.initialVisible);
@@ -140,7 +140,7 @@ test('long categories show a few posts, with a toggle for the rest', async () =>
 });
 
 test('a category collapses from its heading and leaves the accessibility tree', async () => {
-  renderAt('/blog');
+  renderAt('/blog/');
   const group = groupPostsByCategory(posts).find((g) => g.name === 'Research');
   const section = screen.getByRole('region', { name: 'Research' });
   const toggle = within(screen.getByRole('heading', { level: 2, name: 'Research' })).getByRole(
