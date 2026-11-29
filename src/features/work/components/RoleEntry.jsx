@@ -25,9 +25,7 @@ const RoleEntry = ({ role, showLocation = false, now }) => {
 
       <article>
         <header className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
-          <h3 className="font-display text-2xl font-normal leading-tight tracking-tight text-ink sm:text-3xl">
-            {role.role}
-          </h3>
+          <h3 className="type-item">{role.role}</h3>
           <p className="shrink-0 font-mono text-xs text-ink-muted">
             <DateRange start={role.start} end={role.end} highlightPresent />
             <span aria-hidden="true"> · </span>

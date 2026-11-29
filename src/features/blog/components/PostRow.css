@@ -74,3 +74,11 @@
     margin-top: 0.5rem;
   }
 }
+
+.post-row__draft {
+  color: var(--accent);
+}
+
+.post-row--draft .post-row__arrow {
+  opacity: 0.35;
+}

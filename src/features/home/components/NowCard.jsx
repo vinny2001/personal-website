@@ -26,7 +26,7 @@ const NowEntry = ({ icon: Icon, label, cite, text, className = '' }) => (
       />
       {label}
     </dt>
-    <dd className="font-display text-2xl leading-tight text-ink">
+    <dd className="type-list">
       {cite && (
         <>
           <cite>{cite}</cite>{' '}

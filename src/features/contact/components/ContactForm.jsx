@@ -218,9 +218,9 @@ const ContactForm = ({ minFillMs = MIN_FILL_MS }) => {
             label={copy.messageLabel}
             error={visibleErrors.message}
             footer={
-              <p className="mt-2 flex justify-between gap-4 font-mono text-xs text-ink-muted">
+              <p className="mt-2 flex flex-col gap-1 font-mono text-xs text-ink-muted sm:flex-row sm:justify-between sm:gap-4">
                 <span>{copy.messageHint}</span>
-                <span className="shrink-0 tabular-nums">
+                <span className="shrink-0 self-end tabular-nums sm:self-auto">
                   {messageLength} / {MESSAGE_MAX}
                   {messageLength < MESSAGE_MIN && ` (min ${MESSAGE_MIN})`}
                 </span>
@@ -258,7 +258,7 @@ const ContactForm = ({ minFillMs = MIN_FILL_MS }) => {
 
           {status === 'error' && (
             <div role="alert" className="hatched border border-dashed px-5 py-5">
-              <p className="font-display text-2xl text-ink">{contact.error.title}</p>
+              <p className="type-item">{contact.error.title}</p>
               <p className="mt-2 max-w-md text-ink-soft">{contact.error.body}</p>
               {linkedIn && (
                 <ArrowLink href={linkedIn.href} className="mt-4 text-sm">

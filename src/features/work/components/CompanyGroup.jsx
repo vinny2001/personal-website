@@ -15,14 +15,11 @@ const CompanyGroup = ({ group, now }) => {
   return (
     <section
       aria-labelledby={headingId}
-      className="grid gap-x-10 gap-y-8 border-t py-12 md:grid-cols-12 sm:py-16"
+      className="grid gap-x-10 gap-y-8 border-t-2 border-ink py-12 md:grid-cols-12 sm:py-16"
     >
       <Reveal as="header" className="md:col-span-4">
         <div className="md:sticky md:top-[calc(var(--nav-height)+2rem)]">
-          <h2
-            id={headingId}
-            className="font-display text-4xl font-normal leading-none tracking-tight text-ink sm:text-5xl"
-          >
+          <h2 id={headingId} className="type-section">
             {group.company}
           </h2>
           {group.location && <p className="kicker mt-4">{group.location}</p>}

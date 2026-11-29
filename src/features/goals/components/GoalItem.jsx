@@ -28,36 +28,31 @@ const GoalItem = ({ goal, index = 0 }) => {
       exit={{ opacity: 0, transition: { duration: DURATION.fast } }}
       viewport={VIEWPORT}
       transition={{ layout: { duration: DURATION.base, ease: EASE_OUT } }}
-      className={`${wip ? 'goal-row--wip border-dashed' : ''} relative isolate grid grid-cols-[2.25rem_1fr] gap-x-3 gap-y-5 border-t py-7 md:grid-cols-12 md:gap-x-6 md:py-9`}
+      className={`${wip ? 'goal-row--wip border-dashed border-l-2 pl-3 md:pl-4' : ''} relative isolate grid grid-cols-[2.25rem_1fr] gap-x-3 gap-y-5 border-t py-7 md:grid-cols-12 md:gap-x-6 md:py-9`}
     >
       <span className="font-mono text-xs leading-6 text-ink-muted md:col-span-1">
         {String(number).padStart(2, '0')}
       </span>
 
       <div className="min-w-0 md:col-span-7">
-        <p className="kicker flex items-center gap-2">
+        <p className="kicker flex flex-wrap items-center gap-x-2 gap-y-1">
           <Icon
             aria-hidden="true"
             strokeWidth={wip ? 1.25 : 1.75}
             className={`size-4 shrink-0 ${wip ? 'text-ink-muted' : ''}`.trim()}
           />
-          {category}
+          <span>{category}</span>
+          <span aria-hidden="true">·</span>
+          <span className="flex items-center gap-2 text-ink-soft">
+            <StatusMark status={status} />
+            {statusLabels[status] ?? statusLabels.wip}
+          </span>
         </p>
-        <h3
-          className={`mt-3 font-display text-[1.75rem] font-normal leading-[1.12] tracking-tight md:text-3xl lg:text-4xl ${
-            wip ? 'text-ink-soft' : 'text-ink'
-          }`}
-        >
-          {text}
-        </h3>
+        <h3 className={`type-item mt-3 ${wip ? 'text-ink-soft' : ''}`}>{text}</h3>
       </div>
 
-      <div className="col-start-2 flex flex-wrap items-center gap-x-6 gap-y-3 md:col-span-4 md:col-start-auto md:flex-col md:items-end md:gap-y-3">
-        <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-ink-soft">
-          <StatusMark status={status} />
-          {statusLabels[status] ?? statusLabels.wip}
-        </p>
-        {!wip && link && (
+      {!wip && link && (
+        <div className="col-start-2 md:col-span-4 md:col-start-auto md:flex md:justify-end">
           <ArrowLink
             to={`/blog/${link}`}
             className="text-sm"
@@ -65,8 +60,8 @@ const GoalItem = ({ goal, index = 0 }) => {
           >
             {goalsPage.linkLabel}
           </ArrowLink>
-        )}
-      </div>
+        </div>
+      )}
     </motion.li>
   );
 };
