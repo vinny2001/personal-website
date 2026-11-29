@@ -1,8 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- The site uses hash routing (/#/about …), which search engines treat as one URL. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.vincenzodaria.com/</loc>
-    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://www.vincenzodaria.com/about/</loc>
+  </url>
+  <url>
+    <loc>https://www.vincenzodaria.com/work/</loc>
+  </url>
+  <url>
+    <loc>https://www.vincenzodaria.com/goals/</loc>
+  </url>
+  <url>
+    <loc>https://www.vincenzodaria.com/blog/</loc>
+    <lastmod>2026-06-17</lastmod>
+  </url>
+  <url>
+    <loc>https://www.vincenzodaria.com/contact/</loc>
+  </url>
+  <url>
+    <loc>https://www.vincenzodaria.com/blog/aws-summit-nyc-2026/</loc>
+    <lastmod>2026-06-17</lastmod>
+  </url>
+  <url>
+    <loc>https://www.vincenzodaria.com/blog/neural-networks-cancer-remediation/</loc>
+    <lastmod>2024-01-15</lastmod>
   </url>
 </urlset>
