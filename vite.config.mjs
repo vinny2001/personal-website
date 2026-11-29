@@ -9,7 +9,7 @@ import { defineConfig } from 'vite';
 // the top-level folders under src/.
 const srcDir = (p) => fileURLToPath(new URL(`./src/${p}`, import.meta.url));
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   // Served from the domain root (custom domain www.vincenzodaria.com via public/CNAME).
   base: '/',
   plugins: [react()],
@@ -28,14 +28,25 @@ export default defineConfig({
     port: 3000,
     open: true,
   },
-  build: {
-    // Keep the output dir the gh-pages deploy script already points at.
-    outDir: 'build',
-  },
+  // Two builds (see `npm run build`): the client app → build/ (deployed), and
+  // `--ssr src/entry-server.jsx` → .ssr/ (the prerenderer's server bundle; never
+  // deployed, deleted by scripts/prerender.mjs once it has written build/**/index.html).
+  build: isSsrBuild
+    ? {
+        outDir: '.ssr',
+        emptyOutDir: true,
+        copyPublicDir: false,
+        // .mjs so Node loads it as ESM (package.json has no "type": "module").
+        rolldownOptions: { output: { entryFileNames: '[name].mjs' } },
+      }
+    : {
+        // Keep the output dir the gh-pages deploy script already points at.
+        outDir: 'build',
+      },
   test: {
     environment: 'jsdom',
     globals: true,
     setupFiles: './src/setupTests.js',
     css: true,
   },
-});
+}));

@@ -6,7 +6,7 @@ import PageMeta from 'components/seo/PageMeta';
 import ComingSoon from 'components/ui/ComingSoon';
 import PageHeader from 'components/ui/PageHeader';
 import SectionHeader from 'components/ui/SectionHeader';
-import { goalFilters, goals, goalsPage } from 'content/goals';
+import { goalFilters, goals, goalsPage, goalsYear } from 'content/goals';
 
 import GoalFilter from '../components/GoalFilter';
 import GoalList from '../components/GoalList';
@@ -24,7 +24,7 @@ const GoalsPage = () => {
 
   return (
     <>
-      <PageMeta title="Goals" description={goalsPage.description} />
+      <PageMeta title={`Goals for ${goalsYear}`} description={goalsPage.description} />
       <PageHeader title={goalsPage.title} lede={goalsPage.lede} />
 
       <Container className="pb-4 sm:pb-8">

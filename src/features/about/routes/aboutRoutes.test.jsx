@@ -12,7 +12,7 @@ import AboutPage from './AboutPage';
 const renderAbout = () =>
   render(
     <HelmetProvider>
-      <MemoryRouter initialEntries={['/about']}>
+      <MemoryRouter initialEntries={['/about/']}>
         <Routes>
           <Route path="/about" element={<AboutPage />} />
         </Routes>
@@ -88,6 +88,6 @@ test('/about lists publications with paper and write-up links', () => {
     ).toHaveAttribute('href', url);
     expect(
       within(section).getByRole('link', { name: aboutPage.publications.postLabel })
-    ).toHaveAttribute('href', `/blog/${post}`);
+    ).toHaveAttribute('href', `/blog/${post}/`);
   });
 });

@@ -13,7 +13,7 @@ const WorkPage = () => {
 
   return (
     <>
-      <PageMeta title="Work" description={workPage.description} />
+      <PageMeta title="Work Experience" description={workPage.description} />
       <PageHeader title={workPage.title} lede={workPage.lede} />
 
       <Container>

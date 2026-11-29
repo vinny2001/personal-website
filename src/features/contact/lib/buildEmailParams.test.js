@@ -12,7 +12,7 @@ const base = {
 describe('buildEmailParams', () => {
   test('maps the form to the EmailJS template params', () => {
     expect(
-      buildEmailParams({ ...base, subject: 'Staff role' }, NOW, 'https://x.test/#/contact')
+      buildEmailParams({ ...base, subject: 'Staff role' }, NOW, 'https://x.test/contact/')
     ).toEqual({
       subject_line: '[vincenzodaria.com · Recruiter] Staff role',
       category: 'Recruiter',
@@ -23,7 +23,7 @@ describe('buildEmailParams', () => {
       sent_at: 'Friday, November 27, 2026 at 2:03 PM UTC',
       sent_at_iso: '2026-11-27T14:03:00.000Z',
       source: 'vincenzodaria.com contact form',
-      page_url: 'https://x.test/#/contact',
+      page_url: 'https://x.test/contact/',
     });
   });
 

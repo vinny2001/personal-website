@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import Tag from 'components/ui/Tag';
+import { postPath } from 'config/paths';
 import { draftCopy } from 'content/blog/page';
 
 import { formatDate } from 'utils/dates';
@@ -24,7 +25,7 @@ const PostRow = ({ post, compact = false }) => {
 
   return (
     <Link
-      to={`/blog/${post.slug}`}
+      to={postPath(post.slug)}
       aria-labelledby={titleId}
       aria-describedby={excerptId}
       className={`post-row group${post.draft ? ' post-row--draft' : ''}${compact ? ' post-row--compact' : ''}`}

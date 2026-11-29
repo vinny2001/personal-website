@@ -9,7 +9,7 @@ import ContactPage from './ContactPage';
 const renderPage = () =>
   render(
     <HelmetProvider>
-      <MemoryRouter initialEntries={['/contact']}>
+      <MemoryRouter initialEntries={['/contact/']}>
         <ContactPage />
       </MemoryRouter>
     </HelmetProvider>

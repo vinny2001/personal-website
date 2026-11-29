@@ -3,6 +3,7 @@ import { FlaskConical } from 'lucide-react';
 import { RevealGroup, RevealItem } from 'components/motion/Reveal';
 import ArrowLink from 'components/ui/ArrowLink';
 import SectionHeader from 'components/ui/SectionHeader';
+import { postPath } from 'config/paths';
 
 /** Kicker line: venue, then year when known, then role. */
 const kickerOf = ({ venue, year, role }) => [venue, year, role].filter(Boolean).join(' · ');
@@ -30,7 +31,7 @@ const Publications = ({ copy, publications, className = '' }) => (
             <p className="mt-3 text-sm leading-relaxed text-ink-soft">{pub.summary}</p>
             <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
               {pub.url && <ArrowLink href={pub.url}>{copy.paperLabel}</ArrowLink>}
-              {pub.post && <ArrowLink to={`/blog/${pub.post}`}>{copy.postLabel}</ArrowLink>}
+              {pub.post && <ArrowLink to={postPath(pub.post)}>{copy.postLabel}</ArrowLink>}
             </div>
           </article>
         </RevealItem>

@@ -9,23 +9,25 @@ import ArrowLink from 'components/ui/ArrowLink';
 import ComingSoon from 'components/ui/ComingSoon';
 import PageHeader from 'components/ui/PageHeader';
 import Tag from 'components/ui/Tag';
+import { paths } from 'config/paths';
 import { draftCopy } from 'content/blog/page';
 import { formatDate } from 'utils/dates';
 
 import ReadingProgress from '../components/ReadingProgress';
+import postJsonLd from '../lib/postJsonLd';
 import { postMetaBySlug, postsBySlug } from '../posts';
 
 import './BlogPost.css';
 
 const PostNotFound = () => (
   <>
-    <PageMeta title="Post not found" />
+    <PageMeta title="Post not found" noindex />
     <PageHeader
       kicker="404"
       title="Post not found"
       lede="The post you're looking for doesn't exist — or it moved somewhere else."
     >
-      <ArrowLink to="/blog" back className="mt-8">
+      <ArrowLink to={paths.blog} back className="mt-8">
         Back to Writing
       </ArrowLink>
     </PageHeader>
@@ -37,13 +39,19 @@ const PostView = ({ meta, PostContent }) => {
 
   return (
     <>
-      <PageMeta title={meta.title} description={meta.excerpt} type="article" />
+      <PageMeta
+        title={meta.title}
+        description={meta.excerpt}
+        type="article"
+        noindex={Boolean(meta.draft)}
+        jsonLd={meta.draft ? undefined : postJsonLd(meta)}
+      />
 
       <article ref={articleRef}>
         <Container as="header" className="pb-10 pt-10 sm:pb-14 sm:pt-16">
           <RevealGroup immediate stagger={0.08}>
             <RevealItem>
-              <ArrowLink to="/blog" back className="text-sm">
+              <ArrowLink to={paths.blog} back className="text-sm">
                 Back to Writing
               </ArrowLink>
             </RevealItem>
@@ -91,7 +99,7 @@ const PostView = ({ meta, PostContent }) => {
           )}
 
           <footer className="mt-16 border-t pt-8">
-            <ArrowLink to="/blog" back>
+            <ArrowLink to={paths.blog} back>
               All writing
             </ArrowLink>
           </footer>

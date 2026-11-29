@@ -5,6 +5,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 
 import Container from 'components/layout/Container';
 import { navLinks } from 'config/navigation';
+import { paths } from 'config/paths';
 import site from 'config/site';
 import useScrolled from 'hooks/useScrolled';
 
@@ -34,7 +35,7 @@ const Navbar = () => {
         }`}
       >
         <Container className="flex h-[var(--nav-height)] items-center justify-between gap-6">
-          <Link to="/" className="font-display text-[1.85rem] leading-none text-ink">
+          <Link to={paths.home} className="font-display text-[1.85rem] leading-none text-ink">
             <span aria-hidden="true">
               VD<span className="text-accent">.</span>
             </span>
@@ -47,7 +48,7 @@ const Navbar = () => {
                 <li key={to}>
                   <NavLink
                     to={to}
-                    end={to === '/'}
+                    end={to === paths.home}
                     className={({ isActive }) =>
                       `group relative flex items-baseline gap-1.5 px-3 py-2 text-sm font-medium transition-colors ${
                         isActive ? 'text-ink' : 'text-ink-muted hover:text-ink'
