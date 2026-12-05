@@ -58,10 +58,10 @@ const contact = {
       {
         title: 'Kinds of work',
         items: [
-          'AI engineering',
+          'Solutions / sales engineering',
           'Forward-deployed engineering',
-          'Cloud & infrastructure architecture',
-          'AI-driven full-stack engineering',
+          'AI engineering',
+          'Cloud & infrastructure engineering',
         ],
       },
     ],
